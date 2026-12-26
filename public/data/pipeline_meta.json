@@ -1,0 +1,49 @@
+{
+  "updatedAt": "2026-12-26T20:13:09.733262+00:00",
+  "lastMode": "full",
+  "janAushadhi": {
+    "status": "live-synced",
+    "fetchedAt": "2026-12-26T19:58:23.046862+00:00",
+    "source": "https://janaushadhi.gov.in:8443",
+    "totalProducts": 2453,
+    "pricedProducts": 2100,
+    "matchedBrands": 5576,
+    "uniqueGenericsCovered": 1117,
+    "avgSavingsPct": 74.0,
+    "totalActiveKendras": 22283,
+    "stateCount": 36,
+    "kendrasFetchedAt": "2026-12-26T19:58:29.679053+00:00",
+    "note": "PMBJP API rejects cross-origin browser headers (HTTP 403), so catalog and Kendra directory are synced server-side via GitHub Actions weekly."
+  },
+  "bloodBank": {
+    "status": "live-direct-and-synced",
+    "fetchedAt": "2026-12-26T20:13:09.631117+00:00",
+    "source": "https://eraktkosh.mohfw.gov.in/BLDAHIMS/bloodbank/nearbyBB.cnt",
+    "metroCount": 12,
+    "snapshotBanks": 616,
+    "snapshotPrbcUnits": 65860,
+    "note": "Direct browser live fetch supported (single Access-Control-Allow-Origin: * header), backed by a 6-hourly orchestrated 12-metro snapshot."
+  },
+  "bedAvailability": {
+    "status": "skipped",
+    "reason": "No open, live national or state public hospital bed availability API is currently reachable. Omitted per requirement to skip bed availability if live data is unavailable (no simulated or synthetic bed numbers are shown).",
+    "checkedEndpoints": [
+      {
+        "url": "https://coronabeds.jantasamvad.org/",
+        "result": "DNS NXDOMAIN (decommissioned)"
+      },
+      {
+        "url": "https://dshm.delhi.gov.in/",
+        "result": "Connection refused on port 443"
+      },
+      {
+        "url": "https://cfwcst.delhi.gov.in/",
+        "result": "Timed out (restricted internal NIC network)"
+      },
+      {
+        "url": "ABDM / e-Hospital public APIs",
+        "result": "No open unauthenticated real-time bed vacancy feed"
+      }
+    ]
+  }
+}

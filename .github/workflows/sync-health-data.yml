@@ -1,0 +1,66 @@
+name: Sync SwasthyaSetu Live Health Data
+
+on:
+  schedule:
+    # Refresh live e-RaktKosh 12-metro blood stock snapshot every 6 hours
+    - cron: '0 */6 * * *'
+    # Refresh full Jan Aushadhi catalog + 22,000+ active Kendras + brands every Sunday at 02:00 UTC
+    - cron: '0 2 * * 0'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Pipeline sync mode (blood_only or full)'
+        required: true
+        default: 'blood_only'
+        type: choice
+        options:
+          - blood_only
+          - full
+
+permissions:
+  contents: write
+
+jobs:
+  sync-data:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+          cache-dependency-path: pipeline/requirements.txt
+
+      - name: Install Python dependencies
+        run: python -m pip install --upgrade pip && pip install -r pipeline/requirements.txt
+
+      - name: Determine sync mode and run orchestration pipeline
+        env:
+          INPUT_MODE: ${{ github.event.inputs.mode }}
+          SCHEDULE_CRON: ${{ github.event.schedule }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            MODE="$INPUT_MODE"
+          elif [ "$SCHEDULE_CRON" = "0 2 * * 0" ]; then
+            MODE="full"
+          else
+            MODE="blood_only"
+          fi
+          echo "Running SwasthyaSetu pipeline with mode=$MODE"
+          python pipeline/run_all.py --mode "$MODE"
+
+      - name: Commit and push refreshed data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/
+          if git diff --cached --quiet; then
+            echo "No data changes to commit."
+          else
+            git commit -m "chore(data): automated SwasthyaSetu live health sync ($(date -u +%Y-%m-%dT%H:%MZ))"
+            git pull --rebase origin main
+            git push origin main
+          fi
