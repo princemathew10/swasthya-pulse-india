@@ -299,7 +299,7 @@ export default function App() {
             <a href="https://eraktkosh.mohfw.gov.in/" target="_blank" rel="noreferrer">MoHFW e-RaktKosh</a> APIs.
           </div>
           <div>
-            Bed availability intentionally omitted (no open live public API). Always verify medicines &amp; blood stock before traveling.
+            Always verify medicines &amp; blood stock before traveling.
           </div>
         </div>
       </footer>

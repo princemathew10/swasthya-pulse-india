@@ -48,16 +48,6 @@ def write_pipeline_meta(mode: str) -> None:
             "snapshotPrbcUnits": blood["totalPrbcUnits"],
             "note": "Direct browser live fetch supported (single Access-Control-Allow-Origin: * header), backed by a 6-hourly orchestrated 12-metro snapshot.",
         },
-        "bedAvailability": {
-            "status": "skipped",
-            "reason": "No open, live national or state public hospital bed availability API is currently reachable. Omitted per requirement to skip bed availability if live data is unavailable (no simulated or synthetic bed numbers are shown).",
-            "checkedEndpoints": [
-                {"url": "https://coronabeds.jantasamvad.org/", "result": "DNS NXDOMAIN (decommissioned)"},
-                {"url": "https://dshm.delhi.gov.in/", "result": "Connection refused on port 443"},
-                {"url": "https://cfwcst.delhi.gov.in/", "result": "Timed out (restricted internal NIC network)"},
-                {"url": "ABDM / e-Hospital public APIs", "result": "No open unauthenticated real-time bed vacancy feed"},
-            ],
-        },
     }
     out = DATA_DIR / "pipeline_meta.json"
     out.write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")

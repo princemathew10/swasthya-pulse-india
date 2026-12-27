@@ -37,17 +37,6 @@ flowchart LR
   ERAKT -. "Direct live browser fetch (CORS *)" .-> UI
 ```
 
-## Why Emergency Hospital Bed Availability Was Skipped
-
-Per the project requirement to skip bed availability if live public data is unavailable, **no hospital bed page or synthetic bed counts are included**. Live endpoint verification confirmed:
-
-| Endpoint Checked | Result |
-| --- | --- |
-| `https://coronabeds.jantasamvad.org/` | DNS `NXDOMAIN` (decommissioned) |
-| `https://dshm.delhi.gov.in/` | Connection refused on port 443 |
-| `https://cfwcst.delhi.gov.in/` | Timed out (restricted internal NIC network) |
-| ABDM / e-Hospital public feeds | No open unauthenticated real-time bed vacancy API |
-
 ## Data Sources & CORS Strategy
 
 - **PMBJP Jan Aushadhi API (`https://janaushadhi.gov.in:8443`)**: Fetches a guest JWT via `GET /auth/generateGuestToken`, pulls all official products (`POST /api/v1/website/getAllProductForWeb`) and active Kendras (`POST /api/v1/website/getAllKendraByStateDistrict`). Because this endpoint blocks cross-origin browser `Origin` headers (`HTTP 403`), all Jan Aushadhi data is synced server-side via GitHub Actions.

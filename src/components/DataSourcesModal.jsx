@@ -1,5 +1,5 @@
 import React from 'react';
-import { X, ExternalLink, CheckCircle2, Info, AlertTriangle } from 'lucide-react';
+import { X, ExternalLink, CheckCircle2, AlertTriangle } from 'lucide-react';
 
 function fmtDate(iso) {
   if (!iso) return '—';
@@ -18,7 +18,6 @@ export default function DataSourcesModal({ open, onClose, meta }) {
   if (!open) return null;
   const ja = meta?.janAushadhi || {};
   const bb = meta?.bloodBank || {};
-  const bed = meta?.bedAvailability || {};
 
   return (
     <div
@@ -81,28 +80,6 @@ export default function DataSourcesModal({ open, onClose, meta }) {
               eraktkosh.mohfw.gov.in <ExternalLink size={12} style={{ verticalAlign: 'middle' }} />
             </a>
           </p>
-        </div>
-
-        <div className="modal-section">
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' }}>
-            <h3 style={{ fontSize: '0.98rem', display: 'flex', alignItems: 'center', gap: 7 }}>
-              <Info size={17} color="var(--amber)" />
-              Emergency Hospital Bed Availability
-            </h3>
-            <span className="badge badge-amber">Intentionally Omitted</span>
-          </div>
-          <p style={{ fontSize: '0.84rem', color: 'var(--ink-secondary)', marginTop: 8 }}>
-            {bed.reason || 'Skipped because no open live public Indian hospital bed availability API is currently reachable.'}
-          </p>
-          {Array.isArray(bed.checkedEndpoints) && (
-            <ul style={{ margin: '8px 0 0', paddingLeft: 18, fontSize: '0.8rem', color: 'var(--ink-muted)' }}>
-              {bed.checkedEndpoints.map((ep) => (
-                <li key={ep.url}>
-                  <code>{ep.url}</code> — {ep.result}
-                </li>
-              ))}
-            </ul>
-          )}
         </div>
 
         <div className="callout callout-warn">
