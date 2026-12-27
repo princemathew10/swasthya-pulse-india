@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-27T02:41:32.949097+00:00",
-  "lastMode": "full",
+  "updatedAt": "2026-12-27T02:46:06.968562+00:00",
+  "lastMode": "blood_only",
   "janAushadhi": {
     "status": "live-synced",
     "fetchedAt": "2026-12-26T19:58:23.046862+00:00",
@@ -17,11 +17,11 @@
   },
   "bloodBank": {
     "status": "live-direct-and-synced",
-    "fetchedAt": "2026-12-27T00:42:06.865211+00:00",
+    "fetchedAt": "2026-12-27T02:46:06.914700+00:00",
     "source": "https://eraktkosh.mohfw.gov.in/BLDAHIMS/bloodbank/nearbyBB.cnt",
     "metroCount": 12,
     "snapshotBanks": 616,
-    "snapshotPrbcUnits": 65842,
+    "snapshotPrbcUnits": 66006,
     "note": "Direct browser live fetch supported (single Access-Control-Allow-Origin: * header), backed by a 6-hourly orchestrated 12-metro snapshot."
   }
 }
